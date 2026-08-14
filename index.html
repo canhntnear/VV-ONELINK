@@ -11,18 +11,12 @@
     <meta name="author" content="Vạn Phú Khánh">
     <link rel="icon" href="https://dinhvi.khanhhoa.vn/Images/DinhViKhanhHoa/logo.png" type="image/png">
 
-    <!-- ================= Social Media Meta Tags (Facebook, Zalo, Open Graph) ================= -->
+    <!-- ================= Social Media Meta Tags ================= -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dinhvi.vanphukhanh.com/">
     <meta property="og:title" content="Vạn Phú Khánh">
     <meta property="og:description" content="Giám sát hành trình - Ghi nhận hình ảnh người lái xe - Giám sát khoang hành khách">
     <meta property="og:image" content="https://dinhvi.khanhhoa.vn/Images/DinhViKhanhHoa/logo.png">
-
-    <!-- Twitter Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Vạn Phú Khánh">
-    <meta name="twitter:description" content="Giám sát hành trình - Ghi nhận hình ảnh người lái xe - Giám sát khoang hành khách">
-    <meta name="twitter:image" content="https://dinhvi.khanhhoa.vn/Images/DinhViKhanhHoa/logo.png">
 
     <style>
         body {
@@ -32,44 +26,143 @@
             align-items: center;
             min-height: 100vh;
             margin: 0;
-            background-color: #f4f6f9;
+            background-color: #0f172a; /* Nền tối phong cách Radar */
+            color: #f8fafc;
             text-align: center;
         }
         .card {
-            background: #ffffff;
-            padding: 30px 20px;
+            background: #1e293b;
+            padding: 28px 20px;
             border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
             max-width: 380px;
             width: 90%;
             box-sizing: border-box;
+            border: 1px solid rgba(255, 255, 255, 0.05);
         }
+
+        /* ---------------------------------------------------- */
+        /* HIỆU ỨNG RADAR VỆ TINH                               */
+        /* ---------------------------------------------------- */
+        .radar-box {
+            position: relative;
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 12px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .radar-sweep {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 1px dashed rgba(0, 113, 227, 0.4);
+            box-sizing: border-box;
+        }
+
+        .radar-sweep::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, rgba(0, 113, 227, 0.4), transparent 60%);
+            animation: radarRotate 2s linear infinite;
+        }
+
+        @keyframes radarRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
         .company-logo {
-            max-width: 180px;
-            height: auto;
-            margin-bottom: 16px;
+            width: 75px;
+            height: 75px;
             object-fit: contain;
+            position: relative;
+            z-index: 2;
+            background: #ffffff;
+            padding: 6px;
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(0, 113, 227, 0.5);
         }
+
         h1 {
             font-size: 20px;
-            color: #1a1a1a;
-            margin: 0 0 12px 0;
-            word-break: break-all;
+            color: #ffffff;
+            margin: 0 0 6px 0;
+            letter-spacing: 1px;
         }
         .brand-header {
-            font-size: 15px;
-            color: #d32f2f;
+            font-size: 13px;
+            color: #ef4444;
             font-weight: bold;
-            margin-bottom: 6px;
+            margin-bottom: 12px;
             text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
-        .status-text {
-            color: #0071e3;
-            font-size: 14px;
-            font-weight: 500;
-            margin-bottom: 20px;
-            min-height: 20px;
+
+        /* ---------------------------------------------------- */
+        /* TIẾN TRÌNH CHECK TỪNG BƯỚC VỆ TINH                   */
+        /* ---------------------------------------------------- */
+        .step-list {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            text-align: left;
         }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #94a3b8;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .step-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-item.active {
+            color: #38bdf8;
+            font-weight: 600;
+        }
+
+        .step-item.completed {
+            color: #4ade80;
+        }
+
+        .step-status {
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #0071e3, #4ade80);
+            transition: width 0.4s ease;
+        }
+
         .btn-group {
             display: flex;
             flex-direction: column;
@@ -78,7 +171,7 @@
         }
         
         /* ---------------------------------------------------- */
-        /* NÚT BẤM VÀ HIỆU ỨNG QUÉT MÀU TUẦN TỰ (0.5S/NÚT) */
+        /* NÚT BẤM VÀ HIỆU ỨNG QUÉT MÀU                         */
         /* ---------------------------------------------------- */
         .btn {
             position: relative;
@@ -125,22 +218,21 @@
             100% { left: 150%; }
         }
 
-        .btn-ios { background-color: #000000; }
+        .btn-ios { background-color: #000000; border: 1px solid rgba(255, 255, 255, 0.2); }
         .btn-android { background-color: #01875f; }
         .btn-web { background-color: #0071e3; }
         
         /* ---------------------------------------------------- */
-        /* HIỆU ỨNG BẢNG LED NEON XOAY CHIỀU KIM ĐỒNG HỒ */
+        /* BẢNG BẢO HÀNH VIỀN LED NEON                          */
         /* ---------------------------------------------------- */
         .neon-wrapper {
             position: relative;
             border-radius: 14px;
-            padding: 3px;
+            padding: 2px;
             overflow: hidden;
             display: flex;
             justify-content: center;
             align-items: center;
-            box-shadow: 0 4px 15px rgba(0, 113, 227, 0.15);
         }
 
         .neon-wrapper::before {
@@ -159,11 +251,6 @@
             animation: rotateNeon 5s linear infinite;
         }
 
-        /* Dừng animation khi chuyển hướng */
-        .neon-wrapper.redirecting::before {
-            animation: none;
-        }
-
         @keyframes rotateNeon {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
@@ -172,24 +259,25 @@
         .contact-box {
             position: relative;
             z-index: 1;
-            background-color: #ffffff;
+            background-color: #0f172a;
             border-radius: 12px;
             padding: 16px;
             text-align: left;
             font-size: 13px;
             line-height: 1.6;
-            color: #333333;
+            color: #cbd5e1;
             width: 100%;
             box-sizing: border-box;
         }
 
         .contact-title {
             font-weight: bold;
-            color: #1a1a1a;
+            color: #ffffff;
             margin-bottom: 10px;
             text-align: center;
             text-transform: uppercase;
             font-size: 12px;
+            letter-spacing: 0.5px;
         }
         .contact-item {
             margin-bottom: 8px;
@@ -198,13 +286,13 @@
             align-items: center;
         }
         .contact-item strong {
-            color: #000000;
+            color: #ffffff;
         }
         .address-item {
             margin-bottom: 6px;
         }
         .address-item a {
-            color: #0071e3;
+            color: #38bdf8;
             text-decoration: none;
             font-weight: bold;
         }
@@ -212,28 +300,27 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background-color: #28a745;
+            background-color: #22c55e;
             color: #ffffff;
             text-decoration: none;
             width: 30px;
             height: 30px;
             border-radius: 50%;
-            font-size: 14px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
-            transition: transform 0.2s ease, background-color 0.2s ease;
+            font-size: 13px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            transition: transform 0.2s ease;
         }
         .phone-link:active {
             transform: scale(0.92);
-            background-color: #218838;
         }
 
-        /* Thông báo lỗi */
         .error-message {
-            color: #d32f2f;
-            font-size: 13px;
+            color: #f87171;
+            font-size: 12px;
             margin-bottom: 15px;
             padding: 10px;
-            background-color: #ffebee;
+            background-color: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
             border-radius: 8px;
             display: none;
         }
@@ -245,13 +332,35 @@
 <body>
 
     <div class="card">
-        <!-- Logo Vạn Phú Khánh -->
-        <img src="https://dinhvi.khanhhoa.vn/Images/DinhViKhanhHoa/logo.png" alt="Vạn Phú Khánh Logo" class="company-logo">
+        <!-- KHU VỰC RADAR VỆ TINH & LOGO -->
+        <div class="radar-box">
+            <div class="radar-sweep"></div>
+            <img src="https://dinhvi.khanhhoa.vn/Images/DinhViKhanhHoa/logo.png" alt="Vạn Phú Khánh Logo" class="company-logo">
+        </div>
         
         <h1>DINHVI.ORG</h1>
-        
-        <div class="brand-header">thông báo:</div>
-        <div id="status-text" class="status-text">Đang tự động chuyển hướng bạn...</div>
+        <div class="brand-header">HỆ THỐNG GIÁM SÁT SỐ</div>
+
+        <!-- BẢNG THEO DÕI CÁC BƯỚC QUÉT VỆ TINH -->
+        <div class="step-list">
+            <div id="step-1" class="step-item active">
+                <span>📡 1. Kết nối vệ tinh & Máy chủ</span>
+                <span class="step-status">Đang quét...</span>
+            </div>
+            <div id="step-2" class="step-item">
+                <span>📲 2. Nhận diện thiết bị</span>
+                <span class="step-status">Chờ...</span>
+            </div>
+            <div id="step-3" class="step-item">
+                <span>🚀 3. Định tuyến App phù hợp</span>
+                <span class="step-status">Chờ...</span>
+            </div>
+
+            <!-- Thanh Progress Bar -->
+            <div class="progress-bar-bg">
+                <div id="progress-fill" class="progress-bar-fill"></div>
+            </div>
+        </div>
 
         <!-- 3 NÚT TẢI / TRUY CẬP -->
         <div id="fallback-buttons" class="btn-group">
@@ -268,10 +377,10 @@
 
         <!-- Thông báo lỗi nếu trình duyệt chặn chuyển hướng -->
         <div id="error-message" class="error-message">
-            ⚠️ Tự động chuyển hướng bị chặn. Vui lòng nhấn vào nút ứng dụng phía trên.
+            ⚠️ Tự động chuyển hướng bị chặn. Vui lòng bấm chọn nền tảng phía trên.
         </div>
 
-        <!-- BẢNG THÔNG TIN LIÊN HỆ VIỀN LED NEON CHẠY XOAY THEO CHIỀU KIM ĐỒNG HỒ -->
+        <!-- BẢNG THÔNG TIN LIÊN HỆ VIỀN LED NEON -->
         <div id="neon-wrapper" class="neon-wrapper">
             <div class="contact-box">
                 <div class="contact-title">THÔNG TIN LIÊN HỆ & BẢO HÀNH</div>
@@ -291,7 +400,7 @@
                     <a href="tel:0585114114" class="phone-link" title="Gọi ngay">📞</a>
                 </div>
 
-                <hr style="border: 0; border-top: 1px solid #e0e0e0; margin: 8px 0;">
+                <hr style="border: 0; border-top: 1px solid rgba(255, 255, 255, 0.1); margin: 8px 0;">
 
                 <div class="address-item"><strong>VPGD:</strong> 101 CT1A, KĐT Phước Long, Nam Nha Trang, Khánh Hòa</div>
                 <div class="address-item"><strong>Website:</strong> <a href="http://vanphukhanh.com" target="_blank">vanphukhanh.com</a></div>
@@ -303,48 +412,75 @@
         const APP_STORE_URL = "https://apps.apple.com/us/app/viview-gps/id1470901283";
         const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=vn.viviewgps.gpsmobile&hl=vi";
         const WEB_LOGIN_URL = "https://dinhvi.vanphukhanh.com";
-        const REDIRECT_DELAY = 2200; // Trễ 2.2s trước khi kích hoạt nhảy link
 
         let redirectAttempted = false;
 
-        // Theo dõi nếu người dùng chuyển tab (mở app store thành công) thì hủy cảnh báo lỗi
         window.addEventListener("pagehide", () => { redirectAttempted = true; });
         window.addEventListener("blur", () => { redirectAttempted = true; });
 
-        function redirectUser() {
+        function updateStep(stepNum, statusText, isCompleted = false) {
+            const stepEl = document.getElementById(`step-${stepNum}`);
+            const statusEl = stepEl.querySelector('.step-status');
+            
+            if (isCompleted) {
+                stepEl.classList.remove('active');
+                stepEl.classList.add('completed');
+                statusEl.innerText = "✔ " + statusText;
+            } else {
+                stepEl.classList.add('active');
+                statusEl.innerText = statusText;
+            }
+        }
+
+        function runSatelliteCheck() {
             const userAgent = navigator.userAgent || navigator.vendor || window.opera;
             let redirectUrl = WEB_LOGIN_URL;
+            let osName = "Máy tính";
 
-            // Dừng hiệu ứng LED xoay để tiết kiệm pin khi đang nhảy trang
-            document.getElementById("neon-wrapper").classList.add("redirecting");
-
-            // Nhận diện thiết bị
             if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
-                document.getElementById("status-text").innerText = "Đang tự động chuyển hướng sang App Store...";
+                osName = "iOS (App Store)";
                 redirectUrl = APP_STORE_URL;
             } else if (/android/i.test(userAgent)) {
-                document.getElementById("status-text").innerText = "Đang tự động chuyển hướng sang Google Play...";
+                osName = "Android (Google Play)";
                 redirectUrl = PLAY_STORE_URL;
-            } else {
-                document.getElementById("status-text").innerText = "Đang tự động chuyển hướng sang Web Đăng Nhập...";
-                redirectUrl = WEB_LOGIN_URL;
             }
 
-            // Kích hoạt chuyển hướng
-            setTimeout(() => {
-                window.location.href = redirectUrl;
-            }, REDIRECT_DELAY);
+            const progress = document.getElementById('progress-fill');
 
-            // Xử lý fallback: Nếu sau 3.5 giây người dùng vẫn ở nguyên trang này (bị trình duyệt Zalo/Facebook chặn link)
+            // BƯỚC 1: Quét kết nối mạng (0.6s)
+            progress.style.width = "35%";
+            setTimeout(() => {
+                updateStep(1, "Hoàn thành", true);
+                
+                // BƯỚC 2: Phân tích thiết bị (1.2s)
+                updateStep(2, "Đang phân tích...");
+                progress.style.width = "70%";
+                
+                setTimeout(() => {
+                    updateStep(2, osName, true);
+                    
+                    // BƯỚC 3: Kích hoạt chuyển hướng (1.8s)
+                    updateStep(3, "Đang mở App...");
+                    progress.style.width = "100%";
+
+                    setTimeout(() => {
+                        updateStep(3, "Hoàn tất", true);
+                        window.location.href = redirectUrl;
+                    }, 600);
+
+                }, 600);
+
+            }, 600);
+
+            // Xử lý Fallback nếu trình duyệt Zalo/FB chặn tự động nhảy link
             setTimeout(() => {
                 if (!redirectAttempted) {
                     document.getElementById("error-message").classList.add("show");
-                    document.getElementById("status-text").innerText = "Vui lòng bấm chọn nền tảng thiết bị của bạn:";
                 }
-            }, REDIRECT_DELAY + 2300);
+            }, 3800);
         }
 
-        window.onload = redirectUser;
+        window.onload = runSatelliteCheck;
     </script>
 </body>
 </html>
